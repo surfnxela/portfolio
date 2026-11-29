@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>When the Waters Rise | Alexandria Cox</title>
+  <meta name="description" content="An interactive GIS narrative about flood exposure, roads, and healthcare facilities around Phnom Penh, Cambodia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.css" rel="stylesheet">
+  <link href="./story.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <a class="identity" href="../index.html">AC<span>/</span><strong>GEO</strong></a>
+    <span class="header-label">Field note 06 / Cambodia</span>
+    <a class="back" href="../index.html#featured">← Back to portfolio</a>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="narrative" aria-label="Flood story chapters">
+        <article class="chapter is-active" data-chapter="intro" id="intro">
+          <div class="chapter-inner">
+            <p class="eyebrow">AES 514 · Geospatial field report · 15 October 2024</p>
+            <h1>When the<br><em>waters rise.</em></h1>
+            <p class="lede">Floodwater doesn't stop at a riverbank. This story follows one satellite-derived flood snapshot around Phnom Penh—and asks what that water means for roads and healthcare access.</p>
+            <p class="hint">Scroll to explore <span aria-hidden="true">↓</span></p>
+          </div>
+        </article>
+        <article class="chapter" data-chapter="geography" id="geography">
+          <div class="chapter-inner">
+            <p class="eyebrow">01 / Geography</p>
+            <h2>A city at the confluence.</h2>
+            <p>Phnom Penh lies where the Mekong, Tonle Sap, and Bassac rivers meet. Seasonal monsoon flooding regularly expands water across the surrounding floodplain.</p>
+            <p class="context">The map starts in the Phnom Penh region. The precise study-area boundary appears when its GeoJSON is added.</p>
+          </div>
+        </article>
+        <article class="chapter" data-chapter="history" id="history">
+          <div class="chapter-inner">
+            <p class="eyebrow">02 / Historical context</p>
+            <h2>Water leaves a record.</h2>
+            <p>The JRC historical surface-water occurrence product describes how frequently water was observed at each location. In the original report, purple means occasional water and pale cyan means persistent water.</p>
+            <p>Water occurrence of <strong>90% or more</strong> defines the permanent-water baseline in this analysis.</p>
+          </div>
+        </article>
+        <article class="chapter" data-chapter="event" id="event">
+          <div class="chapter-inner">
+            <p class="eyebrow">03 / Event detection</p>
+            <h2>Beyond permanent water.</h2>
+            <div class="stat">229.6 <span>km²</span></div>
+            <p>Satellite-derived water outside the permanent-water baseline, within the area of interest, on <strong>15 October 2024</strong>.</p>
+            <p class="context">This is mapped event-water extent, not a measurement of flood depth or a claim that all water caused damage.</p>
+          </div>
+        </article>
+        <article class="chapter" data-chapter="roads" id="roads">
+          <div class="chapter-inner">
+            <p class="eyebrow">04 / Transportation</p>
+            <h2>Where routes meet water.</h2>
+            <div class="stat">107.3 <span>km</span></div>
+            <p>Road features intersecting mapped floodwater in the AOI, indicating potential travel and emergency-access disruption.</p>
+            <p class="context">Intersections show spatial exposure, <strong>not proven road closures or impassability</strong>. If full road segments were selected, the highlighted lines may extend beyond flooded pixels.</p>
+          </div>
+        </article>
+        <article class="chapter" data-chapter="health" id="health">
+          <div class="chapter-inner">
+            <p class="eyebrow">05 / Healthcare</p>
+            <h2>Not flooded doesn't mean accessible.</h2>
+            <div class="stat">0 <span>/ 767</span></div>
+            <p>Healthcare-facility points in the AOI that intersected the detected event-flood extent.</p>
+            <p class="context">Facilities may lie outside flood pixels while approach roads remain vulnerable. Point-based exposure also cannot establish whether a facility was operational.</p>
+          </div>
+        </article>
+        <article class="chapter" data-chapter="explore" id="explore">
+          <div class="chapter-inner">
+            <p class="eyebrow">06 / Explore & interpret</p>
+            <h2>Look beneath the headline.</h2>
+            <p>Use the layers panel on the map to toggle historical water occurrence, event water, roads, facilities, and the study-area boundary. Click vector features to inspect their available attributes.</p>
+            <p class="context">Raster layers here are visual representations. Area totals and road-intersection statistics come from the original ArcGIS Pro analysis, not live browser calculations.</p>
+            <div class="source-note"><strong>Data & method</strong><p>Event water: HYDRAFloods Global Flood Intercomparison, Cambodia image dated 15 Oct 2024 (Manganini & Markert, 2025). Historical occurrence: EC JRC/Google; Pekel et al. (2016), DOI 10.1038/nature20584. Roads and healthcare: © OpenStreetMap contributors, HOT/HDX. Event water was compared with an occurrence ≥90% permanent-water baseline; exposure assessed inside the AOI.</p></div>
+            <a class="return-link" href="../index.html#work">Return to the project gallery ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <aside class="map-pane" aria-label="Interactive geographic map">
+        <div id="map" role="application" aria-label="MapLibre map of the Phnom Penh region"></div>
+        <div class="map-top-label"><span class="pulse"></span> <span id="chapter-name">Phnom Penh · Cambodia</span></div>
+        <div class="data-alert" id="data-alert" role="status">Basemap preview — export your GIS layers to activate the analysis.</div>
+        <section class="layer-panel" aria-label="Map layers">
+          <button type="button" class="panel-toggle" id="layer-toggle" aria-expanded="false" aria-controls="layer-body">Map layers <span aria-hidden="true">☷</span></button>
+          <div class="layer-body" id="layer-body" hidden>
+            <p class="panel-help">Unavailable layers become selectable when you add the corresponding data and enable them in <code>config.js</code>.</p>
+            <label><input type="checkbox" data-layer="aoi" disabled> Area of interest</label>
+            <label><input type="checkbox" data-layer="occurrence" disabled> Historical occurrence</label>
+            <label><input type="checkbox" data-layer="permanent" disabled> Permanent water</label>
+            <label><input type="checkbox" data-layer="flood" disabled> Event flood extent</label>
+            <label><input type="checkbox" data-layer="roads" disabled> Roads</label>
+            <label><input type="checkbox" data-layer="exposed" disabled> Exposed roads</label>
+            <label><input type="checkbox" data-layer="health" disabled> Healthcare facilities</label>
+          </div>
+        </section>
+        <div class="map-bottom-label">Satellite-derived flood exposure / 15 Oct 2024</div>
+      </aside>
+    </div>
+  </main>
+  <script src="https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.js"></script>
+  <script src="./config.js"></script>
+  <script src="./story.js"></script>
+</body>
+</html>
